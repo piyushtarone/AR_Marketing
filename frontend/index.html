@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AR Marketing Demo</title>
+
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/2.2.1/aframe/build/aframe-ar.js"></script>
+  <script src="script.js" defer></script>
+
+  <style>
+    body { margin: 0; overflow: hidden; }
+
+    /* Tap-to-start overlay */
+    #startOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- REQUIRED USER GESTURE -->
+  <div id="startOverlay">Tap to start AR experience</div>
+
+  <a-scene
+    embedded
+    arjs="sourceType: webcam; debugUIEnabled: false;"
+    vr-mode-ui="enabled: false"
+  >
+    <a-assets>
+      <video
+        id="adVideo"
+        autoplay
+        loop
+        muted
+        playsinline
+        webkit-playsinline
+        crossorigin="anonymous"
+      ></video>
+    </a-assets>
+
+    <a-marker id="marker" preset="hiro">
+      <a-plane
+        id="videoPlane"
+        rotation="-90 0 0"
+        width="1.2"
+        height="2.1"
+        visible="false"
+        material="shader: flat; src: #adVideo; transparent: true;"
+      ></a-plane>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+</body>
+</html>
